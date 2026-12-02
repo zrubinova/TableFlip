@@ -73,6 +73,8 @@ To stop the application, click in the terminal and press **Ctrl+C**. Bookings ar
 
 The terminal must stay open while the application runs. Closing it stops TableFlip.
 
+**Every command in this manual runs from inside the `TableFlip` folder.** A new terminal window starts in your home folder, so go to the project first, for example `cd C:\Users\<you>\Documents\TableFlip`. Otherwise Windows reports that the module `.venv` could not be loaded.
+
 ## 5. Making a booking (guest, phone or walk-in)
 
 Guests, phone bookings and walk-ins all use the same form in the **Book a table** tab. Use made-up details only.
@@ -174,13 +176,14 @@ From the `TableFlip` folder:
 
 A fully passing run ends with `Ran 33 tests` and `OK`. A warning about `ScriptRunContext` may appear. It is harmless.
 
-**Current status (2 December 2026):** on the latest `Developer` commit, 32 of the 33 tests pass. The failing test is `test_no_data_or_queries_until_correct_password`. It still looks for the old tab name "Demo access - not secure", but the last UI update renamed the tab to "Demo staff access". The application works; only the test is out of date. It is listed as a known issue in section 11.
+**Status (2 December 2026):** all 33 tests pass. An earlier test still expected the old staff tab name "Demo access - not secure"; it was corrected to "Demo staff access" (QA defect QA-05). In rare cases a staff test can fail once from a timing issue on a busy computer; run the tests again before treating it as a defect.
 
 ## 10. Troubleshooting
 
 | What you see | Cause | What to do |
 | --- | --- | --- |
 | No `tableflip` folder or `requirements.txt` after cloning | You are on the `main` branch | Run `git checkout Developer` |
+| "The module '.venv' could not be loaded" | The terminal is not in the `TableFlip` folder | Run `cd` to the `TableFlip` folder first (section 4) |
 | `No module named streamlit` | Started with the system Python, not the `.venv` one | Use the exact start command from section 4 |
 | `py -3.14` or `python3.14` not found | That Python version is not installed | Install it, or use 3.13 in its place |
 | `Port 8501 is already in use` | TableFlip or another Streamlit app is already running | Close the other terminal, or add `--server.port 8502` to the start command |
@@ -195,10 +198,8 @@ A fully passing run ends with `Ran 33 tests` and `OK`. A warning about `ScriptRu
 
 ## 11. Known limitations and open issues
 
-Known issues in this version. They are not fixed, but none of them stops the system from working:
+Known issue in this version. It does not stop the system from working:
 
-- **One automated test is out of date.** `test_no_data_or_queries_until_correct_password` (`tableflip/tests/test_staff.py`, line 167) still expects the old staff tab name "Demo access - not secure". The app now shows "Demo staff access", so 32 of 33 tests pass. To fix it, change the text on line 167 to "Demo staff access".
-- **`README.md` still uses the old tab name** "Demo access - not secure". The screen says "Demo staff access".
 - **The code is only on the `Developer` branch.** The `main` branch holds only the planning documents (see section 3).
 
 Limits of the prototype, by design:
@@ -217,7 +218,7 @@ After installing, do these checks to confirm the system works as described. Tick
 
 - [ ] Clone the repository and check out `Developer` (section 3).
 - [ ] Create `.venv` and install the requirements (section 3).
-- [ ] Run the tests: 32 of 33 pass. The one failure is the known out-of-date test (sections 9 and 11).
+- [ ] Run the tests: 33 tests, all OK (section 9).
 - [ ] Start the application and open `http://localhost:8501` (section 4).
 - [ ] Book 4 guests at 19:00 on a future Tuesday–Sunday: confirmed on T5 until 21:00 (section 5).
 - [ ] Book another 4 guests at the same time: confirmed on T6.

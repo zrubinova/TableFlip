@@ -41,7 +41,7 @@ The staff tab uses the same database; no schema migration or data reset is requi
 
 ## Try the staff functionality
 
-1. Open **Demo access - not secure**. No reservation list or table information
+1. Open **Demo staff access**. No reservation list or table information
    appears with an empty or incorrect password.
 2. Enter `tableflip-demo` in **Staff password** and press Enter. This is the shared
    `staff_password` in `tableflip/settings.toml`, deliberately demonstration-only.

@@ -164,7 +164,7 @@ class StaffAppTests(unittest.TestCase):
         self.assertEqual(len(self.app.exception), 0)
 
     def test_no_data_or_queries_until_correct_password(self):
-        self.assertIn("Demo access - not secure", [tab.label for tab in self.app.tabs])
+        self.assertIn("Demo staff access", [tab.label for tab in self.app.tabs])
         with patch("tableflip.database.list_reservations") as query:
             self.app.run()
             self.assertEqual(len(self.app.dataframe), 0)
