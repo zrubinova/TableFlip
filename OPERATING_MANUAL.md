@@ -36,7 +36,7 @@ To check your Python version, open a terminal and run `python --version` (Window
 
 Installation takes about 5 minutes and is done once per computer. Run every command from a terminal (Windows: PowerShell or Command Prompt).
 
-**Important:** the application code is on the `Developer` branch. The `main` branch only holds the planning documents, so step 2 is required.
+**Important:** use the `operating-manual` branch. It holds the application code, this manual and all fixes. The `main` branch only holds the planning documents, so step 2 is required.
 
 1. Download the code:
    ```
@@ -45,7 +45,7 @@ Installation takes about 5 minutes and is done once per computer. Run every comm
 2. Go into the folder and switch to the branch with the code:
    ```
    cd TableFlip
-   git checkout Developer
+   git checkout operating-manual
    ```
 3. Create a virtual environment, a private Python folder for this project:
    - Windows: `py -3.14 -m venv .venv`
@@ -182,7 +182,7 @@ A fully passing run ends with `Ran 33 tests` and `OK`. A warning about `ScriptRu
 
 | What you see | Cause | What to do |
 | --- | --- | --- |
-| No `tableflip` folder or `requirements.txt` after cloning | You are on the `main` branch | Run `git checkout Developer` |
+| No `tableflip` folder or `requirements.txt` after cloning | You are on the `main` branch | Run `git checkout operating-manual` |
 | "The module '.venv' could not be loaded" | The terminal is not in the `TableFlip` folder | Run `cd` to the `TableFlip` folder first (section 4) |
 | `No module named streamlit` | Started with the system Python, not the `.venv` one | Use the exact start command from section 4 |
 | `py -3.14` or `python3.14` not found | That Python version is not installed | Install it, or use 3.13 in its place |
@@ -200,7 +200,7 @@ A fully passing run ends with `Ran 33 tests` and `OK`. A warning about `ScriptRu
 
 Known issue in this version. It does not stop the system from working:
 
-- **The code is only on the `Developer` branch.** The `main` branch holds only the planning documents (see section 3).
+- **The latest version is on the `operating-manual` branch.** The `Developer` branch does not yet have this manual or the QA-05 test fix, and `main` holds only the planning documents (see section 3).
 
 Limits of the prototype, by design:
 
@@ -216,7 +216,7 @@ Limits of the prototype, by design:
 
 After installing, do these checks to confirm the system works as described. Tick each step as it passes.
 
-- [ ] Clone the repository and check out `Developer` (section 3).
+- [ ] Clone the repository and check out `operating-manual` (section 3).
 - [ ] Create `.venv` and install the requirements (section 3).
 - [ ] Run the tests: 33 tests, all OK (section 9).
 - [ ] Start the application and open `http://localhost:8501` (section 4).
@@ -228,4 +228,4 @@ After installing, do these checks to confirm the system works as described. Tick
 
 If a step fails, look it up in the troubleshooting table (section 10). If it is not there, contact the TableFlip team below.
 
-**Contacts (TableFlip team):** Abdourrahmane Makni and Dylan Almeida (developers), Eman Abdai (QA), Zuzana Rubinova (business analyst), Illia Nykytiak (project manager). Code: [github.com/zrubinova/TableFlip](https://github.com/zrubinova/TableFlip), branch `Developer`.
+**Contacts (TableFlip team):** Abdourrahmane Makni and Dylan Almeida (developers), Eman Abdai (QA), Zuzana Rubinova (business analyst), Illia Nykytiak (project manager). Code: [github.com/zrubinova/TableFlip](https://github.com/zrubinova/TableFlip), branch `operating-manual`.
