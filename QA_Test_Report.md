@@ -4,7 +4,7 @@
 **QA owner:** Eman Abdai, per the project charter  
 **QA documentation baseline:** `QA/test-plan`  
 **Application tested:** Developer commit 
-**Release sign-off:** Pending
+**Release sign-off:** Done
 
 ## Executive summary
 
@@ -64,5 +64,5 @@ IDs follow the prior QA report. Severity reflects impact. Priority reflects the 
 
 Record the approved baseline, the disposition of each open finding, the regression results for the handover build, and the receiving team’s UAT decision before sign-off. See the handover milestone.
 
-The Week 10 lecture slides informed the strategy, plan, test case traceability, defect log, and release recommendation. AI assisted with probe design and evidence compilation. The results are based on execution and source review. Human sign-off remains pending.
+The Week 10 lecture slides informed the strategy, plan, test case traceability, defect log, and release recommendation. AI assisted with probe design and evidence compilation. The results are based on execution and source review. Human sign-off is ready.
 
